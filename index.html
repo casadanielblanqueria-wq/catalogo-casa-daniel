@@ -43,7 +43,8 @@ button.sec{font:inherit;font-weight:600;border:0;border-radius:12px;background:v
 input,textarea,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);margin-top:5px}
 label{font-size:12px;color:var(--mute);display:block}.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1}.note{font-size:12px;color:var(--mute);margin-top:8px;min-height:16px}
 .rad{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;color:var(--text);cursor:pointer;margin-top:5px}.rad input{width:auto;margin:0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-footer{text-align:center;font-size:13px;color:var(--mute);padding:14px}footer a{color:var(--acc);margin:0 8px}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:14px}
+footer .ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--accbg);color:var(--acc);margin:0 8px;text-decoration:none}footer .ico:hover{opacity:.8}footer a{color:var(--acc);margin:0 8px}
 </style>
 </head>
 <body>
@@ -77,7 +78,7 @@ if(D.px&&/^\d+$/.test(D.px)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=fu
 document.title=D.title;$("ttl").textContent=D.title;if(D.logo){$("logo").src=D.logo;$("logo").style.display="block"}
 var cd=String(D.cond||"").split("\n").map(function(s){return s.trim()}).filter(Boolean);$("cond").innerHTML=cd.map(function(s){return "✓ "+esc(s)}).join("<br>");if(!cd.length)$("cond").style.display="none";
 if(D.wa)$("wab").href="https://wa.me/"+D.wa+"?text="+encodeURIComponent("Hola, quiero consultar por los productos.");else $("wab").style.display="none";
-var fh="";if(D.ig)fh+='<a href="'+esc(D.ig)+'" target="_blank" rel="noopener">Instagram</a>';if(D.fb)fh+='<a href="'+esc(D.fb)+'" target="_blank" rel="noopener">Facebook</a>';$("foot").innerHTML=fh;
+var fh="";var ic=function(u,l,s){return '<a class="ico" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="'+l+'">'+s+'</a>'};if(D.ig)fh+=ic(D.ig,"Instagram",'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>');if(D.fb)fh+=ic(D.fb,"Facebook",'<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>');$("foot").innerHTML=fh;
 var CAT=-1,LIM=48,QS="";
 function img(h,t){return "img/"+h+(t?"-t":"")+".jpg"}
 function chips(){var c={};IT.forEach(function(i){c[i.c]=(c[i.c]||0)+1});var h='<button class="chip'+(CAT<0?" on":"")+'" data-c="-1">Todos</button>';D.cats.forEach(function(n,i){if(c[i])h+='<button class="chip'+(CAT===i?" on":"")+'" data-c="'+i+'">'+esc(n)+'</button>'});$("chips").innerHTML=h}
