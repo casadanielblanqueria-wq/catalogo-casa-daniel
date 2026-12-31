@@ -111,6 +111,10 @@ function envBanner(){var e=$("envb");if(!e)return;var r=total(),F=+D.free||0;if(
  if(fv("c_pro")==="CABA"){e.textContent="¡Envío gratis en CABA!";return}
  if(r.t>F){e.textContent="¡Tenés envío gratis por compra superior a "+ars(F)+"!";return}
  e.textContent="Envío gratis en CABA. Para el resto del país, envío gratis en compras superiores a "+ars(F)+" (te faltan "+ars(F-r.t)+")."}
+function chk(){var r=total(),low=+D.min>0&&r.t<D.min,env=fr()==="envio",ok=fv("c_nom")&&fv("c_tel")&&(!env||(fv("c_dir")&&fv("c_cp")&&fv("c_loc")&&fv("c_pro")));$("snd").disabled=!!(low||!ok);
+ $("nt").textContent=low?"La compra mínima es "+ars(D.min)+". Te faltan "+ars(D.min-r.t)+".":(!ok?"Completá los datos obligatorios (*) para enviar el pedido.":"");
+ var ef=$("envf");if(ef)ef.style.display=env?"block":"none";envBanner();
+ try{localStorage.setItem("cliente3",JSON.stringify({n:fv("c_nom"),t:fv("c_tel"),d:fv("c_dir"),cp:fv("c_cp"),l:fv("c_loc"),p:fv("c_pro")}))}catch(e){}}
 function text(){var r=total(),env=fr()==="envio",t="Pedido de "+fv("c_nom")+"\nCelular: "+fv("c_tel")+"\n"+(env?"Entrega: envío a domicilio\nDirección: "+fv("c_dir")+"\nCódigo postal: "+fv("c_cp")+"\nLocalidad: "+fv("c_loc")+"\nProvincia: "+fv("c_pro"):"Entrega: retiro en "+(D.ret||"Belgrano, CABA"))+"\n\n";
  Object.keys(Q).forEach(function(b){var x=BC[b];if(x&&x.v[3])t+="• "+Q[b]+" × "+x.it.n+" ("+x.v[1]+", art. "+x.it.cd+") a "+ars(x.v[2])+" = "+ars(Q[b]*x.v[2])+"\n"});
  t+="\nTotal: "+ars(r.t)+" ("+r.n+" unidad"+(r.n>1?"es":"")+")";if(env&&D.free&&(fv("c_pro")==="CABA"||r.t>D.free))t+="\nEnvío gratis";if(fv("obs"))t+="\nObservaciones: "+fv("obs");if(cd.length)t+="\n\nCondiciones:\n"+cd.map(function(s){return "- "+s}).join("\n");return t}
