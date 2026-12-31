@@ -91,12 +91,12 @@ function total(){var t=0,n=0;Object.keys(Q).forEach(function(b){var x=BC[b];if(!
 function upd(){var r=total();$("tot").textContent=ars(r.t);$("cnt").textContent=r.n?r.n+" unidad"+(r.n>1?"es":"")+" en tu pedido":"Tu pedido está vacío";$("go").disabled=!r.n}
 function setQ(b,d){var x=BC[b];if(!x||!x.v[3])return;if(d>0)track("AddToCart","add_to_cart");Q[b]=Math.max(0,(Q[b]||0)+d);if(!Q[b])delete Q[b];save();upd()}
 var cur=null;
-function openItem(i){var it=IT[i];cur=it;var h='<img class="big" id="bg" src="'+(it.im[0]?img(it.im[0]):"")+'" alt="'+esc(it.n)+'" '+(it.im[0]?"":'style="display:none"')+'>';
+function openItem(i){var it=IT[i];cur=it;var h='<div style="text-align:right;position:sticky;top:0;z-index:2;padding-bottom:6px"><button class="sec" id="xc" aria-label="Cerrar">✕ Cerrar</button></div><img class="big" id="bg" src="'+(it.im[0]?img(it.im[0]):"")+'" alt="'+esc(it.n)+'" '+(it.im[0]?"":'style="display:none"')+'>';
  if(it.im.length>1)h+='<div class="th">'+it.im.map(function(m,k){return '<img data-m="'+m+'" class="'+(k?"":"on")+'" src="'+img(m,1)+'" alt="">'}).join("")+'</div>';
  h+='<h2>'+esc(it.n)+'</h2>'+(it.d?'<div class="ds">'+esc(it.d)+'</div>':'')+'<div class="ds" style="margin:0">Art. '+esc(it.cd)+' · Elegí cantidad por unidad</div>';
  it.v.forEach(function(v){h+='<div class="vr'+(v[3]?"":" no")+'"><div class="l">'+esc(v[1])+'</div><div class="p">'+ars(v[2])+'</div>'+(v[3]?'<div class="st"><button data-b="'+esc(v[0])+'" data-d="-1" aria-label="Menos">−</button><span id="v_'+esc(v[0])+'">'+(Q[v[0]]||0)+'</span><button data-b="'+esc(v[0])+'" data-d="1" aria-label="Más">+</button></div>':'<div class="tag" style="position:static">SIN STOCK</div>')+'</div>'});
  h+='<div class="acts"><button class="pri" id="dn">Listo</button></div>';$("sh").innerHTML=h;$("ov").className="ov on";$("sh").scrollTop=0;
- $("dn").onclick=closeSheet;
+ $("dn").onclick=closeSheet;$("xc").onclick=closeSheet;
  $("sh").onclick=function(e){var t=e.target;if(t.getAttribute("data-m")){$("bg").src=img(t.getAttribute("data-m"));$("bg").style.display="block";[].forEach.call($("sh").querySelectorAll(".th img"),function(x){x.className=x===t?"on":""});return}
   var b=t.closest("button");if(!b||!b.getAttribute("data-b"))return;var id=b.getAttribute("data-b");setQ(id,+b.getAttribute("data-d"));var s=document.getElementById("v_"+id);if(s)s.textContent=Q[id]||0}}
 function closeSheet(){$("ov").className="ov"}
